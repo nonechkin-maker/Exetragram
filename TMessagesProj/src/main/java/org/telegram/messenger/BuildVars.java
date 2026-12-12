@@ -45,7 +45,7 @@ public class BuildVars {
     public static boolean SUPPORTS_FPNV = true;
 
     // Exetragram: force connection entry via own MTProto proxy (Telegram DCs still behind it)
-    public static final boolean FORCE_OWN_PROXY = true;
+    public static final boolean FORCE_OWN_PROXY = false;
     public static final String OWN_PROXY_ADDRESS = "48.102.168.129";
     public static final int OWN_PROXY_PORT = 25;
     public static final String OWN_PROXY_SECRET = ""; // fill if your proxy uses dd/ee secret
