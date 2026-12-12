@@ -1417,6 +1417,64 @@ public class SharedConfig {
         LocaleController.resetImperialSystemType();
     }
 
+
+    /** Force Exetragram traffic through OWN_PROXY (only in this app). */
+    public static void applyExetragramProxyIfNeeded() {
+        if (!BuildVars.FORCE_OWN_PROXY) {
+            return;
+        }
+        if (TextUtils.isEmpty(BuildVars.OWN_PROXY_ADDRESS)) {
+            return;
+        }
+        if (ApplicationLoader.applicationContext == null) {
+            return;
+        }
+        loadProxyList();
+        final String secret = BuildVars.OWN_PROXY_SECRET != null ? BuildVars.OWN_PROXY_SECRET : "";
+        final ProxySettings settings = ProxySettings.builder()
+                .setAddress(BuildVars.OWN_PROXY_ADDRESS)
+                .setPort(BuildVars.OWN_PROXY_PORT)
+                .setSecret(secret)
+                .setType(ProxySettings.Type.MTPROTO)
+                .build();
+        ProxyInfo info = null;
+        for (int i = 0; i < proxyList.size(); i++) {
+            ProxyInfo pInfo = proxyList.get(i);
+            if (Objects.equals(pInfo.settings.getAddress(), BuildVars.OWN_PROXY_ADDRESS)
+                    && pInfo.settings.getPort() == BuildVars.OWN_PROXY_PORT) {
+                info = pInfo;
+                info.settings = settings;
+                break;
+            }
+        }
+        if (info == null) {
+            info = new ProxyInfo(settings);
+            proxyList.add(0, info);
+        }
+        currentProxy = info;
+
+        SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
+        preferences.edit()
+                .putString("proxy_ip", BuildVars.OWN_PROXY_ADDRESS)
+                .putInt("proxy_port", BuildVars.OWN_PROXY_PORT)
+                .putString("proxy_user", "")
+                .putString("proxy_pass", "")
+                .putString("proxy_secret", secret)
+                .putInt("proxy_type", ProxySettings.typeToInt(ProxySettings.Type.MTPROTO))
+                .putBoolean("proxy_enabled", true)
+                .putBoolean("proxy_enabled_calls", true)
+                .apply();
+
+        // also mirror into global main settings used by isProxyEnabled()
+        MessagesController.getGlobalMainSettings().edit()
+                .putBoolean("proxy_enabled", true)
+                .putBoolean("proxy_enabled_calls", true)
+                .apply();
+
+        saveProxyList();
+        ConnectionsManager.setProxySettings(true, settings);
+    }
+
     public static void loadProxyList() {
         if (proxyListLoaded) {
             return;

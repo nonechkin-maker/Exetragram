@@ -31,7 +31,7 @@ public class BuildVars {
 
     // SafetyNet key for Google Identity SDK, set it to empty to disable
     public static String SAFETYNET_KEY = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
-    public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+    public static String PLAYSTORE_APP_URL = "https://play.google.com/store/apps/details?id=com.exetragram.app";
     public static String HUAWEI_STORE_URL = "https://appgallery.huawei.com/app/C101184875";
     public static String GOOGLE_AUTH_CLIENT_ID = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
 
@@ -41,8 +41,15 @@ public class BuildVars {
     public static boolean IS_BILLING_UNAVAILABLE = false;
 
     // works only on official app ids, disable on your forks
-    public static boolean SUPPORTS_PASSKEYS = true;
+    public static boolean SUPPORTS_PASSKEYS = false;
     public static boolean SUPPORTS_FPNV = true;
+
+    // Exetragram: force connection entry via own MTProto proxy (Telegram DCs still behind it)
+    public static final boolean FORCE_OWN_PROXY = true;
+    public static final String OWN_PROXY_ADDRESS = "48.102.168.129";
+    public static final int OWN_PROXY_PORT = 443;
+    public static final String OWN_PROXY_SECRET = ""; // fill if your proxy uses dd/ee secret
+
 
     static {
         if (ApplicationLoader.applicationContext != null) {
@@ -83,7 +90,7 @@ public class BuildVars {
     private static Boolean betaApp;
     public static boolean isBetaApp() {
         if (betaApp == null) {
-            betaApp = ApplicationLoader.applicationContext != null && "org.telegram.messenger.beta".equals(ApplicationLoader.applicationContext.getPackageName());
+            betaApp = ApplicationLoader.applicationContext != null && "com.exetragram.app.beta".equals(ApplicationLoader.applicationContext.getPackageName());
         }
         return betaApp;
     }
