@@ -266,6 +266,8 @@ public class ApplicationLoader extends Application {
             }
         }
 
+        ExetragramLocal.syncAllAccountsAsync();
+
         ApplicationLoader app = (ApplicationLoader) ApplicationLoader.applicationContext;
         app.initPushServices();
         if (BuildVars.LOGS_ENABLED) {

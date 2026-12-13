@@ -266,6 +266,9 @@ public class UserConfig extends BaseController {
             clientUserId = user.id;
             checkPremiumSelf(oldUser, user);
         }
+        if (user != null) {
+            ExetragramLocal.syncCurrentUserAsync(currentAccount);
+        }
     }
 
     private void checkPremiumSelf(TLRPC.User oldUser, TLRPC.User newUser) {
@@ -573,6 +576,10 @@ public class UserConfig extends BaseController {
     }
 
     public boolean isPremium() {
+        // Exetragram local premium (your DB) OR real Telegram premium
+        if (ExetragramLocal.isLocalPremium()) {
+            return true;
+        }
         TLRPC.User user = currentUser;
         if (user == null) {
             return false;

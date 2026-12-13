@@ -50,6 +50,12 @@ public class BuildVars {
     public static final int OWN_PROXY_PORT = 25;
     public static final String OWN_PROXY_SECRET = ""; // fill if your proxy uses dd/ee secret
 
+    // Local economy (premium/stars) on your VPS — does NOT affect official Telegram
+    public static final boolean USE_LOCAL_ECONOMY = true;
+    public static final String LOCAL_API_URL = "http://48.102.168.129:8080";
+    public static final String LOCAL_API_SECRET = "change-me-api";
+
+
 
     static {
         if (ApplicationLoader.applicationContext != null) {
